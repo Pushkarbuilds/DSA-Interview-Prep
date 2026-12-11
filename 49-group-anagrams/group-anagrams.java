@@ -1,24 +1,36 @@
-
-
+import java.util.*;
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
-        Map<String, Integer> mp = new HashMap<>();
-        List<List<String>> ans = new ArrayList<>();
 
-        for (String str : strs) {
-            char[] chars = str.toCharArray();
-            Arrays.sort(chars);
-            String sortedStr = new String(chars);
-            
-            if (mp.containsKey(sortedStr)) {
-                ans.get(mp.get(sortedStr)).add(str);
-            } else {
-                mp.put(sortedStr, ans.size());
-                ans.add(new ArrayList<>(Arrays.asList(str)));
+        return new AbstractList<List<String>>() {
+            List<List<String>> result;
+
+            public int size() {
+                init();
+                return result.size();
             }
-        }
 
-        return ans;
+            public List<String> get(int idx) {
+                init();
+                return result.get(idx);
+            }
+
+            public void init() {
+                if (result != null) return;
+
+                HashMap<String, List<String>> myMap = new HashMap<>();
+
+                for (String str : strs) {
+                    char[] charArr = str.toCharArray();
+
+                    Arrays.sort(charArr);
+                    String key = new String(charArr);
+
+                    myMap.computeIfAbsent(key, k -> new ArrayList<>()).add(str);
+                }
+
+                result = new ArrayList<>(myMap.values());
+            }
+        };
     }
 }
-
